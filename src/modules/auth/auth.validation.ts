@@ -1,0 +1,28 @@
+import * as z from "zod"; 
+import { GenderEnum } from "../../common/enum/user.enum.js";
+
+export const signUpSchema ={
+    body:z.strictObject({
+        fName: z.string().min(3).max(20).trim(),
+        lName: z.string().min(3).max(20).trim(),
+        email: z.string().email(),
+        password: z.string().regex(/^(?=.*[A-Za-z])(?=.*\d)[A-za-z\d]{8,}$/),
+        cpassword: z.string().regex(/^(?=.*[A-Za-z])(?=.*\d)[A-za-z\d]{8,}$/),
+        gender : z.enum(GenderEnum).optional(),
+        phone: z.string(),
+    }).superRefine((val,ctx)=>{
+        if (val.password==val.cpassword) {
+            ctx.addIssue({
+                code:"custom",
+                message:"password and confirm password must be the same",
+                origin:["cpassword"]
+            });
+        }
+    })
+    // .refine((val)=>{
+    //     return val.password==val.cpassword
+    // },{
+    //     message: "password and confirm password must be the same",
+    //     path:["cpassword "]
+    // })
+}

@@ -1,0 +1,1 @@
+{"version":3,"file":"mail.util.js","sourceRoot":"","sources":["../../../src/common/utils/mail.util.ts"],"names":[],"mappings":";;;AACO,MAAM,SAAS,GAAG,KAAK,EAAE,EAC9B,EAAE,EACF,OAAO,EACP,IAAI,GAKL,EAAE,EAAE;IACH,qEAAqE;IACrE,OAAO,CAAC,GAAG,CAAC,oBAAoB,EAAE,eAAe,OAAO,EAAE,CAAC,CAAC;IAC5D,OAAO,CAAC,GAAG,CAAC,IAAI,CAAC,CAAC;AACpB,CAAC,CAAC;AAZW,QAAA,SAAS,GAAT,SAAS,CAYpB"}
